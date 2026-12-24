@@ -4,6 +4,7 @@
 ![Embedded C](https://img.shields.io/badge/Firmware-Embedded%20C-00599C)
 ![Python](https://img.shields.io/badge/Host-Python%20GUI-3776AB?logo=python&logoColor=white)
 ![Control](https://img.shields.io/badge/Control-PID-orange)
+[![Python GUI CI](https://github.com/baonhk/STM32F411-PID-Temperature-Control/actions/workflows/python-gui-check.yml/badge.svg)](https://github.com/baonhk/STM32F411-PID-Temperature-Control/actions/workflows/python-gui-check.yml)
 
 A portfolio-oriented embedded control project built around the **STM32F411**.  
 The system acquires temperature data, executes a timer-driven discrete PID controller, generates PWM for an external heater/actuator stage, stores configuration in W25Qxx SPI NOR Flash, and communicates with a Python desktop application for monitoring and parameter tuning.
@@ -219,6 +220,12 @@ python pc-gui/demo_gui.py
 ~~~
 
 The STM32 serial interface uses USART6 at **115200 baud**. The demo GUI uses synthetic data and is clearly separated from hardware measurements.
+
+## Continuous Integration
+
+GitHub Actions runs a lightweight Python syntax check for the desktop application whenever files under `pc-gui/` change. This validates Python source compilation; it does **not** replace hardware testing or a full STM32 firmware build.
+
+Workflow: [Python GUI syntax check](.github/workflows/python-gui-check.yml).
 
 ## Engineering Validation
 
